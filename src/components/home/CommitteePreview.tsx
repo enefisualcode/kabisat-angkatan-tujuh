@@ -10,7 +10,7 @@ export default function CommitteePreview() {
   const core = getCoreMembers();
 
   return (
-    <section className="bg-white/60 py-24 sm:py-28">
+    <section className="bg-white/60 py-16 sm:py-28">
       <Container>
         <FadeIn>
           <SectionHeading

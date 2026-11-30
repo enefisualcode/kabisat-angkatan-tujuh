@@ -23,7 +23,7 @@ const categories = [
 
 export default function CareerBusinessPreview() {
   return (
-    <section className="bg-navy py-24 sm:py-28">
+    <section className="bg-navy py-16 sm:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <FadeIn>
@@ -61,7 +61,7 @@ export default function CareerBusinessPreview() {
                     <span className="font-heading text-xl font-bold text-cream sm:text-2xl">
                       {category.title}
                     </span>
-                    <span className="mt-2 block text-sm leading-relaxed text-cream/65 sm:text-base">
+                    <span className="mt-2 block text-sm leading-relaxed text-cream/80 sm:text-base">
                       {category.description}
                     </span>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-soft">

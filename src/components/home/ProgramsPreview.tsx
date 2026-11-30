@@ -10,7 +10,7 @@ export default function ProgramsPreview() {
   const featured = programs.slice(0, 3);
 
   return (
-    <section id="program" className="scroll-mt-24 py-24 sm:py-28">
+    <section id="program" className="scroll-mt-24 py-16 sm:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <FadeIn>
@@ -31,9 +31,9 @@ export default function ProgramsPreview() {
           </FadeIn>
         </div>
 
-        <div className="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[calc((100vw_-_18rem)_/_2)] pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden">
           {featured.map((program, index) => (
-            <FadeIn key={program.id} delay={index * 0.1} className="shrink-0 snap-center sm:snap-start">
+            <FadeIn key={program.id} delay={index * 0.1} className="shrink-0 snap-start">
               <ProgramCard program={program} />
             </FadeIn>
           ))}

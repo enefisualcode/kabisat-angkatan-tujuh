@@ -49,7 +49,7 @@ export default function FeedbackSection() {
   }
 
   return (
-    <section className="py-24 sm:py-28">
+    <section className="py-16 sm:py-28">
       <Container className="max-w-2xl">
         <FadeIn>
           <SectionHeading
@@ -71,11 +71,12 @@ export default function FeedbackSection() {
               <input
                 id="feedback-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Nama kamu"
-                className="w-full rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/35 focus:border-gold focus:outline-none"
+                className="w-full rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/50 focus:border-gold focus:ring-2 focus:ring-gold/40 focus:outline-none"
               />
             </div>
 
@@ -89,11 +90,12 @@ export default function FeedbackSection() {
               <input
                 id="feedback-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="nama@email.com"
-                className="w-full rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/35 focus:border-gold focus:outline-none"
+                className="w-full rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/50 focus:border-gold focus:ring-2 focus:ring-gold/40 focus:outline-none"
               />
             </div>
 
@@ -111,21 +113,27 @@ export default function FeedbackSection() {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder="Tulis masukan atau saran kamu di sini..."
-                className="w-full resize-none rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/35 focus:border-gold focus:outline-none"
+                className="w-full resize-none rounded-card border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/50 focus:border-gold focus:ring-2 focus:ring-gold/40 focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "sending"}
-              className="flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-transform duration-200 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm sm:w-auto font-semibold text-navy transition-transform duration-200 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
             >
               Kirim Masukan
               <Send size={15} />
             </button>
             <p
               aria-live="polite"
-              className="text-sm text-navy/65"
+              className={
+                status === "success"
+                  ? "rounded-card bg-navy/5 px-4 py-3 text-sm font-medium text-navy"
+                  : status === "error"
+                    ? "rounded-card border border-gold-dark/40 bg-gold/10 px-4 py-3 text-sm font-medium text-gold-dark"
+                    : "text-sm text-navy/70"
+              }
             >
               {status === "sending"
                 ? "Mengirim masukan..."

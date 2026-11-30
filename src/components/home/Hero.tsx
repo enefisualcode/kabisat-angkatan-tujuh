@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-navy sm:min-h-screen">
+    <section className="relative flex min-h-[92dvh] items-end overflow-hidden bg-navy sm:min-h-dvh">
       <Image
         src={site.heroImage}
         alt="Kebersamaan alumni KABISAT Angkatan Tujuh"
@@ -14,14 +14,13 @@ export default function Hero() {
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/30" />
-      <div className="absolute inset-0 bg-navy/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/40" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 sm:px-8 sm:pb-28">
         <p className="mb-4 text-xs font-semibold tracking-[0.3em] text-gold-soft uppercase sm:text-sm">
           Angkatan Tujuh
         </p>
-        <h1 className="font-heading text-6xl leading-[0.95] font-extrabold text-cream sm:text-8xl lg:text-[9rem]">
+        <h1 className="font-heading text-5xl leading-[0.95] font-extrabold text-cream sm:text-8xl lg:text-[9rem]">
           KABISAT
           <span className="sr-only">
             {" "}Angkatan Tujuh — Komunitas Alumni Daarul Rahman 3
@@ -34,14 +33,14 @@ export default function Hero() {
         <p className="mt-8 max-w-xl text-lg font-medium text-gold-soft sm:text-xl">
           &ldquo;{site.tagline}&rdquo;
         </p>
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-cream/70 sm:text-base">
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-cream/85 sm:text-base">
           {site.heroSubtext}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             href="/program"
-            className="rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-transform duration-200 hover:scale-[1.03]"
+            className="rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft duration-200 hover:scale-[1.03]"
           >
             Lihat Program
           </Link>

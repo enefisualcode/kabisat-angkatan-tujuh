@@ -83,6 +83,7 @@ export default function ProgramListClient({
             key={filter.id}
             type="button"
             onClick={() => setActive(filter.id)}
+            aria-pressed={active === filter.id}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200",
               active === filter.id
@@ -96,7 +97,7 @@ export default function ProgramListClient({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-16 text-center text-sm text-navy/50">
+        <p className="mt-16 text-center text-sm text-navy/65">
           Belum ada program pada kategori ini.
         </p>
       ) : (
@@ -112,13 +113,13 @@ export default function ProgramListClient({
           </button>
           <div
             ref={carouselRef}
-            className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[calc((100vw_-_18rem)_/_2)] pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+            className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {filtered.map((program, index) => (
               <FadeIn
                 key={program.id}
                 delay={(index % 3) * 0.08}
-                className="shrink-0 snap-center sm:snap-start"
+                className="shrink-0 snap-start"
               >
                 <ProgramCard program={program} />
               </FadeIn>

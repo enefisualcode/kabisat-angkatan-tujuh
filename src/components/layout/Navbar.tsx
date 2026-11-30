@@ -28,9 +28,16 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -79,6 +86,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "text-sm font-medium transition-colors duration-300",
                   solid
@@ -87,7 +95,7 @@ export default function Navbar() {
                       : "text-navy/65 hover:text-navy"
                     : active
                       ? "text-cream"
-                      : "text-cream/75 hover:text-cream",
+                      : "text-cream/90 hover:text-cream",
                   "link-underline",
                   active && "[background-size:100%_2px]"
                 )}
@@ -130,15 +138,25 @@ export default function Navbar() {
             className="overflow-hidden border-t border-navy/10 bg-cream md:hidden"
           >
             <nav className="flex flex-col gap-1 px-6 py-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-lg px-2 py-3 text-base font-medium text-navy/80 hover:bg-navy/5 hover:text-navy"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const active =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "rounded-lg px-2 py-3 text-base font-medium hover:bg-navy/5 hover:text-navy",
+                      active ? "bg-navy/5 text-navy" : "text-navy/80"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
               <Link
                 href="/#program"
                 className="mt-2 rounded-full bg-gold px-4 py-3 text-center text-sm font-semibold text-navy"

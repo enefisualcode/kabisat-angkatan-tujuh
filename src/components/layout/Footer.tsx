@@ -41,11 +41,11 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-cream/10 pt-8 text-xs text-cream/50 sm:flex-row sm:items-center">
+        <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-cream/10 pt-8 text-xs text-cream/70 sm:flex-row sm:items-center">
           <p>
             &copy; {year} {site.name}. Seluruh hak cipta dilindungi.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:justify-center">
             <a
               href={`mailto:${site.email}`}
               className="flex items-center gap-1.5 transition-colors hover:text-gold"

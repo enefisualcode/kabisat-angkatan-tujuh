@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/types";
 
 export default function ProgramGallerySlider({
@@ -13,6 +13,8 @@ export default function ProgramGallerySlider({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const activeItem = items[activeIndex];
+  const touchStartX = useRef<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,11 +31,15 @@ export default function ProgramGallerySlider({
       }
     }
 
+    const prevOverflow = document.body.style.overflow;
+    const trigger = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus?.();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, items.length]);
@@ -92,7 +98,7 @@ export default function ProgramGallerySlider({
           {activeIndex + 1} / {items.length}
         </p>
       </div>
-      <p className="mt-3 text-center text-sm text-navy/60">
+      <p className="mt-3 text-center text-sm text-navy/70">
         {activeItem.title}
       </p>
 
@@ -109,11 +115,12 @@ export default function ProgramGallerySlider({
               <p className="font-heading text-lg font-bold">
                 {activeItem.event}
               </p>
-              <p className="text-sm text-cream/60">
+              <p className="text-sm text-cream/75">
                 {activeIndex + 1} / {items.length}
               </p>
             </div>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Tutup galeri"
@@ -126,13 +133,25 @@ export default function ProgramGallerySlider({
           <div
             className="relative flex flex-1 items-center justify-center py-4"
             onClick={(event) => event.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null || items.length < 2) return;
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(dx) > 50) {
+                if (dx < 0) showNext();
+                else showPrevious();
+              }
+            }}
           >
             {items.length > 1 ? (
               <button
                 type="button"
                 onClick={showPrevious}
                 aria-label="Foto sebelumnya"
-                className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full text-cream transition-colors hover:bg-cream/10 sm:left-4"
+                className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-navy/60 text-cream transition-colors hover:bg-navy/80 sm:left-4"
               >
                 <ChevronLeft size={26} />
               </button>
@@ -154,16 +173,19 @@ export default function ProgramGallerySlider({
                 type="button"
                 onClick={showNext}
                 aria-label="Foto berikutnya"
-                className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full text-cream transition-colors hover:bg-cream/10 sm:right-4"
+                className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-navy/60 text-cream transition-colors hover:bg-navy/80 sm:right-4"
               >
                 <ChevronRight size={26} />
               </button>
             ) : null}
           </div>
 
-          <div className="text-center text-cream/80">
+          <div
+            className="text-center text-cream/80"
+            onClick={(event) => event.stopPropagation()}
+          >
             <p className="font-medium">{activeItem.title}</p>
-            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/50">
+            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/70">
               {activeItem.location ? (
                 <>
                   <MapPin size={12} />

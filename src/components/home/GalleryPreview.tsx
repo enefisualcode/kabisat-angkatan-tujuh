@@ -10,7 +10,7 @@ export default function GalleryPreview() {
   const photos = getFeaturedGallery();
 
   return (
-    <section className="py-24 sm:py-28">
+    <section className="py-16 sm:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <FadeIn>
@@ -44,10 +44,11 @@ export default function GalleryPreview() {
                   alt={photo.title}
                   width={600}
                   height={750}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1152px) 33vw, 384px"
                   className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/0 to-navy/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/0 to-navy/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
                   <p className="font-heading text-sm font-bold text-cream">
                     {photo.title}
                   </p>

@@ -22,7 +22,7 @@ export default function ProgramCard({
     <Link
       href={`/program/${program.slug}`}
       className={cn(
-        "group flex h-full w-[min(22rem,calc(100vw-3rem))] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-navy/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-navy/10 sm:w-80",
+        "group flex h-full w-[min(22rem,calc(100vw-3rem))] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-navy/10 bg-white shadow-sm transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/10 sm:w-80",
         className
       )}
     >
@@ -31,7 +31,7 @@ export default function ProgramCard({
           src={program.coverImage ?? "/og-image.png"}
           alt={program.coverImage ? program.title : `Placeholder KABISAT untuk ${program.title}`}
           fill
-          sizes="320px"
+          sizes="(max-width: 640px) min(352px, calc(100vw - 48px)), 320px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3">

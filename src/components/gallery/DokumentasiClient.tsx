@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ImagesIcon, MapPin } from "lucide-react";
-import { cn } from "@/lib/utils";
 import type { GalleryItem } from "@/types";
 
 type EventGroup = { event: string; year: number; items: GalleryItem[] };
@@ -15,6 +14,8 @@ export default function DokumentasiClient({
 }) {
   const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const activeGroup =
     openGroupIndex !== null ? groups[openGroupIndex] : undefined;
@@ -26,10 +27,14 @@ export default function DokumentasiClient({
       if (e.key === "ArrowRight") setPhotoIndex((i) => i + 1);
       if (e.key === "ArrowLeft") setPhotoIndex((i) => i - 1);
     };
+    const prevOverflow = document.body.style.overflow;
+    const trigger = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      trigger?.focus?.();
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [openGroupIndex]);
@@ -103,11 +108,12 @@ export default function DokumentasiClient({
               <p className="font-heading text-lg font-bold">
                 {activeGroup.event}
               </p>
-              <p className="text-sm text-cream/60">
+              <p className="text-sm text-cream/75">
                 {normalizedIndex + 1} / {activeGroup.items.length}
               </p>
             </div>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => setOpenGroupIndex(null)}
               aria-label="Tutup galeri"
@@ -120,12 +126,21 @@ export default function DokumentasiClient({
           <div
             className="relative flex flex-1 items-center justify-center py-4"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(dx) > 50) setPhotoIndex((i) => i + (dx < 0 ? 1 : -1));
+            }}
           >
             <button
               type="button"
               onClick={() => setPhotoIndex((i) => i - 1)}
               aria-label="Foto sebelumnya"
-              className="absolute left-0 flex h-11 w-11 items-center justify-center rounded-full text-cream transition-colors hover:bg-cream/10 sm:left-4"
+              className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-navy/60 text-cream transition-colors hover:bg-navy/80 sm:left-4"
             >
               <ChevronLeft size={26} />
             </button>
@@ -137,7 +152,7 @@ export default function DokumentasiClient({
                 alt={activePhoto.title}
                 fill
                 sizes="(min-width: 640px) 768px, 100vw"
-                className={cn("object-contain")}
+                className="object-contain"
               />
             </div>
 
@@ -145,15 +160,18 @@ export default function DokumentasiClient({
               type="button"
               onClick={() => setPhotoIndex((i) => i + 1)}
               aria-label="Foto berikutnya"
-              className="absolute right-0 flex h-11 w-11 items-center justify-center rounded-full text-cream transition-colors hover:bg-cream/10 sm:right-4"
+              className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-navy/60 text-cream transition-colors hover:bg-navy/80 sm:right-4"
             >
               <ChevronRight size={26} />
             </button>
           </div>
 
-          <div className="text-center text-cream/80">
+          <div
+            className="text-center text-cream/80"
+            onClick={(e) => e.stopPropagation()}
+          >
             <p className="font-medium">{activePhoto.title}</p>
-            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/50">
+            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/70">
               {activePhoto.location ? (
                 <>
                   <MapPin size={12} />

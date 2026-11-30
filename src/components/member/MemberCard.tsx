@@ -28,9 +28,9 @@ export default function MemberCard({
       <p className="font-heading mt-4 text-base font-bold text-navy">
         {member.name}
       </p>
-      <p className="mt-0.5 text-sm text-navy/60">{member.role}</p>
+      <p className="mt-0.5 text-sm text-navy/70">{member.role}</p>
       {member.description ? (
-        <p className="mt-2 text-xs leading-relaxed text-navy/50">
+        <p className="mt-2 text-xs leading-relaxed text-navy/65">
           {member.description}
         </p>
       ) : null}

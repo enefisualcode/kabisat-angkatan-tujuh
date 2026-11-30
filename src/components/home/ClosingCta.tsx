@@ -6,14 +6,14 @@ import { site } from "@/data/site";
 
 export default function ClosingCta() {
   return (
-    <section className="relative overflow-hidden bg-navy py-28 sm:py-36">
+    <section className="relative overflow-hidden bg-navy py-20 sm:py-36">
       <Image
         src={site.logos.symbol}
         alt=""
         aria-hidden
         width={800}
         height={800}
-        className="pointer-events-none absolute -right-40 -bottom-40 h-[42rem] w-[42rem] object-contain opacity-[0.08]"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-[28rem] w-[28rem] sm:-right-40 sm:-bottom-40 sm:h-[42rem] sm:w-[42rem] object-contain opacity-[0.08]"
       />
       <Container className="relative max-w-2xl text-center">
         <FadeIn>
@@ -24,7 +24,7 @@ export default function ClosingCta() {
                 className={
                   index === 0
                     ? "font-heading text-3xl font-bold text-cream sm:text-4xl"
-                    : "text-base leading-relaxed text-cream/70 sm:text-lg"
+                    : "text-base leading-relaxed text-cream/85 sm:text-lg"
                 }
               >
                 {line}
