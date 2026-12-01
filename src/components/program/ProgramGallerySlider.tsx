@@ -76,7 +76,7 @@ export default function ProgramGallerySlider({
               type="button"
               onClick={showPrevious}
               aria-label="Foto sebelumnya"
-              className="absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-cream shadow-md backdrop-blur-sm transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:left-5"
+              className="absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-cream shadow-sm transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:left-5"
             >
               <ChevronLeft size={24} aria-hidden="true" />
             </button>
@@ -84,7 +84,7 @@ export default function ProgramGallerySlider({
               type="button"
               onClick={showNext}
               aria-label="Foto berikutnya"
-              className="absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-cream shadow-md backdrop-blur-sm transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-5"
+              className="absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy/75 text-cream shadow-sm transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-5"
             >
               <ChevronRight size={24} aria-hidden="true" />
             </button>
@@ -92,7 +92,7 @@ export default function ProgramGallerySlider({
         ) : null}
 
         <p
-          className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-full bg-navy/75 px-3 py-1.5 text-xs font-semibold text-cream backdrop-blur-sm sm:right-5 sm:bottom-5"
+          className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-md bg-navy/75 px-3 py-1 text-xs font-medium text-cream sm:right-5 sm:bottom-5"
           aria-live="polite"
         >
           {activeIndex + 1} / {items.length}
@@ -104,7 +104,7 @@ export default function ProgramGallerySlider({
 
       {isOpen ? (
         <div
-          className="fixed inset-0 z-[60] flex flex-col bg-navy/95 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-[60] flex flex-col bg-navy/95 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={`Galeri ${activeItem.event}`}
@@ -112,10 +112,10 @@ export default function ProgramGallerySlider({
         >
           <div className="flex items-center justify-between text-cream">
             <div>
-              <p className="font-heading text-lg font-bold">
+              <p className="font-heading text-lg font-medium">
                 {activeItem.event}
               </p>
-              <p className="text-sm text-cream/75">
+              <p className="text-sm text-cream/70">
                 {activeIndex + 1} / {items.length}
               </p>
             </div>
@@ -181,14 +181,14 @@ export default function ProgramGallerySlider({
           </div>
 
           <div
-            className="text-center text-cream/80"
+            className="text-center text-cream/85"
             onClick={(event) => event.stopPropagation()}
           >
             <p className="font-medium">{activeItem.title}</p>
-            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/70">
+            <p className="mt-1 flex items-center justify-center gap-2 text-xs text-cream/70">
               {activeItem.location ? (
                 <>
-                  <MapPin size={12} />
+                  <MapPin size={16} />
                   {activeItem.location} &middot;{" "}
                 </>
               ) : null}

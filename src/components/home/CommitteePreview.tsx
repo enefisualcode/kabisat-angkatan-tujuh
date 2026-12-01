@@ -32,10 +32,10 @@ export default function CommitteePreview() {
         <div className="mt-14 flex justify-center">
           <Link
             href="/kepengurusan"
-            className="flex items-center gap-1.5 rounded-full border border-navy/15 px-6 py-3 text-sm font-semibold text-navy transition-colors hover:border-navy/30 hover:bg-navy/5"
+            className="flex items-center gap-2 rounded-control border border-navy/15 px-6 py-3 text-sm font-medium text-navy transition-colors hover:border-navy/30 hover:bg-navy/5"
           >
             Lihat seluruh kepengurusan
-            <ArrowRight size={15} />
+            <ArrowRight size={16} />
           </Link>
         </div>
       </Container>

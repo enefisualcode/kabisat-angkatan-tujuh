@@ -46,16 +46,16 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
         solid
-          ? "border-b border-navy/10 bg-cream/95 backdrop-blur-sm"
+          ? "border-b border-navy/10 bg-cream/95"
           : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-18 w-full max-w-6xl items-center justify-between px-6 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-2"
           aria-label={site.name}
         >
           <Image
@@ -68,7 +68,7 @@ export default function Navbar() {
           />
           <span
             className={cn(
-              "font-heading text-lg font-bold tracking-tight transition-colors duration-300",
+              "font-heading text-lg font-medium transition-colors duration-300",
               solid ? "text-navy" : "text-cream"
             )}
           >
@@ -92,10 +92,10 @@ export default function Navbar() {
                   solid
                     ? active
                       ? "text-navy"
-                      : "text-navy/65 hover:text-navy"
+                      : "text-navy/70 hover:text-navy"
                     : active
                       ? "text-cream"
-                      : "text-cream/90 hover:text-cream",
+                      : "text-cream/85 hover:text-cream",
                   "link-underline",
                   active && "[background-size:100%_2px]"
                 )}
@@ -109,9 +109,9 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/#program"
-            className="hidden rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy transition-transform duration-200 hover:scale-[1.03] sm:inline-block"
+            className="hidden rounded-control bg-gold px-4 py-2 text-sm font-medium text-navy transition-[transform,background-color] duration-150 hover:bg-gold-soft active:scale-[0.98] sm:inline-block"
           >
-            Lihat Agenda
+            Lihat agenda
           </Link>
           <button
             type="button"
@@ -131,11 +131,11 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen ? (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-navy/10 bg-cream md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="border-t border-navy/10 bg-cream md:hidden"
           >
             <nav className="flex flex-col gap-1 px-6 py-4">
               {navLinks.map((link) => {
@@ -149,7 +149,7 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "rounded-lg px-2 py-3 text-base font-medium hover:bg-navy/5 hover:text-navy",
+                      "rounded-control px-3 py-3 text-base font-medium transition-colors hover:bg-navy/5 hover:text-navy",
                       active ? "bg-navy/5 text-navy" : "text-navy/80"
                     )}
                   >
@@ -159,9 +159,9 @@ export default function Navbar() {
               })}
               <Link
                 href="/#program"
-                className="mt-2 rounded-full bg-gold px-4 py-3 text-center text-sm font-semibold text-navy"
+                className="mt-2 rounded-control bg-gold px-4 py-3 text-center text-sm font-medium text-navy"
               >
-                Lihat Agenda
+                Lihat agenda
               </Link>
             </nav>
           </motion.div>

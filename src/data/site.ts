@@ -3,7 +3,7 @@ export const site = {
   name: "KABISAT Angkatan Tujuh",
   shortName: "KABISAT",
   fullName: "Keluarga Alumni Angkatan Tujuh",
-  tagline: "Menjaga Silaturahmi, Melanjutkan Perjalanan.",
+  tagline: "Menjaga silaturahmi, melanjutkan perjalanan",
   heroSubtext:
     "Wadah kebersamaan, silaturahmi, dan perjalanan KABISAT Angkatan Tujuh, komunitas alumni Pondok Pesantren Daarul Rahman 3.",
   description:
@@ -25,9 +25,9 @@ export const site = {
 
   closingCta: {
     lines: [
-      "Perjalanan kita belum selesai.",
+      "Perjalanan kita belum selesai",
       "Setiap pertemuan adalah kesempatan untuk kembali terhubung dan menciptakan cerita baru.",
-      "Sampai bertemu di kegiatan KABISAT berikutnya.",
+      "Sampai bertemu di kegiatan KABISAT berikutnya",
     ],
   },
 
@@ -60,17 +60,17 @@ export const site = {
   values: [
     {
       id: "silaturahmi",
-      title: "SILATURAHMI",
-      description: "Menjaga hubungan yang telah tumbuh.",
+      title: "Silaturahmi",
+      description: "Menjaga hubungan yang telah tumbuh",
     },
     {
       id: "kebersamaan",
-      title: "KEBERSAMAAN",
-      description: "Berjalan bersama dalam berbagai fase kehidupan.",
+      title: "Kebersamaan",
+      description: "Berjalan bersama dalam berbagai fase kehidupan",
     },
     {
       id: "kontribusi",
-      title: "KONTRIBUSI",
+      title: "Kontribusi",
       description:
         "Memberikan manfaat bagi sesama alumni dan lingkungan sekitar.",
     },
@@ -81,8 +81,8 @@ export const navLinks = [
   { href: "/", label: "Beranda" },
   { href: "/program", label: "Program" },
   { href: "/kepengurusan", label: "Kepengurusan" },
-  { href: "/karier-usaha", label: "Karier & Usaha" },
-  { href: "/kitab-irsyadud", label: "Kitab & Irsyadud" },
+  { href: "/karier-usaha", label: "Karier dan usaha" },
+  { href: "/kitab-irsyadud", label: "Kitab dan Irsyadud" },
   { href: "/dokumentasi", label: "Dokumentasi" },
   { href: "/tentang", label: "Tentang" },
 ];

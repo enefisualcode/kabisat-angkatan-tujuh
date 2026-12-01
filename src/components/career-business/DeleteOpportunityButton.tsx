@@ -17,5 +17,5 @@ export default function DeleteOpportunityButton({ id, title, action }: {
 
 function DeleteButton() {
   const { pending } = useFormStatus();
-  return <button type="submit" disabled={pending} className="rounded-full border border-red-300 px-5 py-3 text-red-700 hover:bg-red-50 disabled:cursor-wait disabled:opacity-60">{pending ? "Menghapus..." : "Hapus"}</button>;
+  return <button type="submit" disabled={pending} className="rounded-control border border-red-300 px-5 py-3 text-red-700 hover:bg-red-50 disabled:cursor-wait disabled:opacity-60">{pending ? "Menghapus..." : "Hapus"}</button>;
 }

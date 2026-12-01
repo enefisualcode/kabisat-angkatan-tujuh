@@ -24,7 +24,7 @@ export default function AvatarPlaceholder({
       )}
       aria-hidden
     >
-      <span className="font-heading text-3xl font-bold text-navy/25">
+      <span className="font-heading text-3xl font-medium text-navy/25">
         {initials(name)}
       </span>
     </div>

@@ -19,18 +19,18 @@ export default function MemberCard({
             alt={member.name}
             width={400}
             height={400}
-            className="aspect-square w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="aspect-square w-full object-cover object-top"
           />
         ) : (
           <AvatarPlaceholder name={member.name} />
         )}
       </div>
-      <p className="font-heading mt-4 text-base font-bold text-navy">
+      <p className="font-heading mt-4 text-base font-medium text-navy">
         {member.name}
       </p>
-      <p className="mt-0.5 text-sm text-navy/70">{member.role}</p>
+      <p className="mt-1 text-sm text-navy/70">{member.role}</p>
       {member.description ? (
-        <p className="mt-2 text-xs leading-relaxed text-navy/65">
+        <p className="mt-2 text-xs leading-relaxed text-navy/70">
           {member.description}
         </p>
       ) : null}

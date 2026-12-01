@@ -7,7 +7,7 @@ export default function FadeIn({
   children,
   className,
   delay = 0,
-  y = 18,
+  y = 12,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -20,7 +20,11 @@ export default function FadeIn({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: "easeOut" }}
+      transition={{
+        duration: 0.4,
+        delay: Math.min(delay, 0.2),
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>

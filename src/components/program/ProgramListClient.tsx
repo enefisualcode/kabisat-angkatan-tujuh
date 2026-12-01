@@ -77,7 +77,7 @@ export default function ProgramListClient({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5">
+      <div className="flex flex-wrap gap-2">
         {FILTERS.map((filter) => (
           <button
             key={filter.id}
@@ -85,10 +85,10 @@ export default function ProgramListClient({
             onClick={() => setActive(filter.id)}
             aria-pressed={active === filter.id}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200",
+              "rounded-control border px-4 py-2 text-sm font-medium transition-colors duration-200",
               active === filter.id
                 ? "border-navy bg-navy text-cream"
-                : "border-navy/15 text-navy/65 hover:border-navy/30 hover:text-navy"
+                : "border-navy/15 text-navy/70 hover:border-navy/30 hover:text-navy"
             )}
           >
             {filter.label}
@@ -97,7 +97,7 @@ export default function ProgramListClient({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-16 text-center text-sm text-navy/65">
+        <p className="mt-16 text-center text-sm text-navy/70">
           Belum ada program pada kategori ini.
         </p>
       ) : (
@@ -107,13 +107,13 @@ export default function ProgramListClient({
             disabled={!canScrollLeft}
             onClick={() => scrollByCard(-1)}
             aria-label="Program sebelumnya"
-            className="absolute top-1/2 left-0 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-md transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-0 md:flex"
+            className="absolute top-1/2 left-0 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-0 md:flex"
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
           <div
             ref={carouselRef}
-            className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+            className="-mx-6 flex snap-x snap-mandatory scroll-px-6 sm:scroll-px-8 md:scroll-px-0 gap-5 overflow-x-auto px-6 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {filtered.map((program, index) => (
               <FadeIn
@@ -130,7 +130,7 @@ export default function ProgramListClient({
             disabled={!canScrollRight}
             onClick={() => scrollByCard(1)}
             aria-label="Program berikutnya"
-            className="absolute top-1/2 right-0 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-md transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-0 md:flex"
+            className="absolute top-1/2 right-0 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-0 md:flex"
           >
             <ChevronRight size={20} aria-hidden="true" />
           </button>

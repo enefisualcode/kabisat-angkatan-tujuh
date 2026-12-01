@@ -72,12 +72,12 @@ function InfoItem({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-0.5 text-gold-dark">{icon}</span>
+      <span className="mt-1 text-gold-dark">{icon}</span>
       <div>
-        <p className="text-xs font-medium tracking-wide text-navy/45 uppercase">
+        <p className="text-xs font-medium text-navy/45">
           {label}
         </p>
-        <p className="mt-0.5 font-medium text-navy">{value}</p>
+        <p className="mt-1 font-medium text-navy">{value}</p>
       </div>
     </div>
   );
@@ -141,16 +141,16 @@ export default async function ProgramDetailPage(
       />
       <PageHero eyebrow="Program KABISAT" title={program.title}>
         {dateValue || program.location ? (
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cream/75">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cream/70">
             {dateValue ? (
-              <span className="flex items-center gap-1.5">
-                <CalendarDays size={15} />
+              <span className="flex items-center gap-2">
+                <CalendarDays size={16} />
                 {dateValue}
               </span>
             ) : null}
             {program.location ? (
-              <span className="flex items-center gap-1.5">
-                <MapPin size={15} />
+              <span className="flex items-center gap-2">
+                <MapPin size={16} />
                 {program.location}
               </span>
             ) : null}
@@ -161,15 +161,15 @@ export default async function ProgramDetailPage(
         </div>
         <Link
           href="/program"
-          className="mt-10 flex w-fit items-center gap-1.5 text-sm font-medium text-cream/60 transition-colors hover:text-cream"
+          className="mt-10 flex w-fit items-center gap-2 text-sm font-medium text-cream/70 transition-colors hover:text-cream"
         >
-          <ArrowLeft size={15} />
+          <ArrowLeft size={16} />
           Kembali ke semua program
         </Link>
       </PageHero>
 
       <div className="mx-auto -mt-10 max-w-5xl px-6 sm:-mt-14 sm:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-card-lg bg-navy shadow-xl shadow-navy/20">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-card-lg bg-navy shadow-[0_8px_24px_rgba(0,0,0,0.08)] shadow-navy/20">
           <Image
             unoptimized={!program.coverImage}
             src={program.coverImage ?? site.ogImage}
@@ -185,7 +185,7 @@ export default async function ProgramDetailPage(
       <section className="py-20 sm:py-24">
         <Container className="max-w-3xl">
           <FadeIn>
-            <h2 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
+            <h2 className="font-heading text-2xl font-medium text-navy sm:text-3xl">
               Tentang Program
             </h2>
             <p className="mt-4 text-base leading-relaxed text-navy/70 sm:text-lg">
@@ -195,7 +195,7 @@ export default async function ProgramDetailPage(
 
           <FadeIn delay={0.1}>
             <div className="mt-14 rounded-card border border-navy/10 bg-white p-7 sm:p-8">
-              <h3 className="font-heading text-lg font-bold text-navy">
+              <h3 className="font-heading text-lg font-medium text-navy">
                 Informasi Program
               </h3>
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -233,12 +233,12 @@ export default async function ProgramDetailPage(
 
           <FadeIn delay={0.16}>
             <div className="mt-10 flex items-center justify-between">
-              <h3 className="font-heading text-lg font-bold text-navy">
+              <h3 className="font-heading text-lg font-medium text-navy">
                 Tahap
               </h3>
               <span
                 className={cn(
-                  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold tracking-wide uppercase",
+                  "inline-flex items-center rounded-md border px-3 py-1 text-xs font-medium",
                   STAGE_STYLES[program.stage]
                 )}
               >
@@ -250,7 +250,7 @@ export default async function ProgramDetailPage(
           {program.milestones.length > 0 ? (
             <FadeIn delay={0.22}>
               <div className="mt-10">
-                <h3 className="font-heading mb-3 text-lg font-bold text-navy">
+                <h3 className="font-heading mb-3 text-lg font-medium text-navy">
                   Milestone
                 </h3>
                 <MilestoneChecklist milestones={program.milestones} />
@@ -260,13 +260,13 @@ export default async function ProgramDetailPage(
 
           <FadeIn delay={0.28}>
             <div className="mt-14">
-              <h3 className="font-heading mb-5 text-lg font-bold text-navy">
+              <h3 className="font-heading mb-5 text-lg font-medium text-navy">
                 Dokumentasi
               </h3>
               {gallery.length > 0 ? (
                 <ProgramGallerySlider items={gallery} />
               ) : (
-                <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-navy shadow-md shadow-navy/15">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-navy shadow-sm shadow-navy/15">
                   <Image
                     unoptimized
                     src={site.ogImage}

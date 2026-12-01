@@ -12,7 +12,7 @@ export default function MilestoneChecklist({
       {milestones.map((milestone, index) => (
         <li
           key={index}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5"
+          className="flex items-center gap-3 rounded-lg px-3 py-3"
         >
           {milestone.completed ? (
             <CheckCircle2 size={19} className="shrink-0 text-gold-dark" />
@@ -25,10 +25,10 @@ export default function MilestoneChecklist({
             className={cn(
               "text-sm sm:text-base",
               milestone.completed
-                ? "text-navy/50 line-through decoration-navy/25"
+                ? "text-navy/70 line-through decoration-navy/25"
                 : milestone.current
-                  ? "font-semibold text-navy"
-                  : "text-navy/60"
+                  ? "font-medium text-navy"
+                  : "text-navy/70"
             )}
           >
             {milestone.title}

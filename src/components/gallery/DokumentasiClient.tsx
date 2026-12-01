@@ -51,7 +51,7 @@ export default function DokumentasiClient({
     <div>
       {yearGroups.map((year) => (
         <div key={year} className="mb-16 last:mb-0">
-          <h2 className="font-heading mb-7 text-3xl font-extrabold text-navy sm:text-4xl">
+          <h2 className="font-heading mb-7 text-3xl font-medium text-navy sm:text-4xl">
             {year}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,15 +68,15 @@ export default function DokumentasiClient({
                     alt={group.event}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
-                    <h3 className="font-heading text-xl font-bold text-cream">
+                    <h3 className="font-heading text-xl font-medium text-cream">
                       {group.event}
                     </h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-cream/75">
-                      <ImagesIcon size={13} />
+                    <p className="mt-1 flex items-center gap-2 text-sm text-cream/70">
+                      <ImagesIcon size={16} />
                       {group.items.length} Foto
                     </p>
                   </div>
@@ -97,7 +97,7 @@ export default function DokumentasiClient({
 
       {activeGroup && activePhoto ? (
         <div
-          className="fixed inset-0 z-[60] flex flex-col bg-navy/95 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-[60] flex flex-col bg-navy/95 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={`Galeri ${activeGroup.event}`}
@@ -105,10 +105,10 @@ export default function DokumentasiClient({
         >
           <div className="flex items-center justify-between text-cream">
             <div>
-              <p className="font-heading text-lg font-bold">
+              <p className="font-heading text-lg font-medium">
                 {activeGroup.event}
               </p>
-              <p className="text-sm text-cream/75">
+              <p className="text-sm text-cream/70">
                 {normalizedIndex + 1} / {activeGroup.items.length}
               </p>
             </div>
@@ -167,14 +167,14 @@ export default function DokumentasiClient({
           </div>
 
           <div
-            className="text-center text-cream/80"
+            className="text-center text-cream/85"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="font-medium">{activePhoto.title}</p>
-            <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-cream/70">
+            <p className="mt-1 flex items-center justify-center gap-2 text-xs text-cream/70">
               {activePhoto.location ? (
                 <>
-                  <MapPin size={12} />
+                  <MapPin size={16} />
                   {activePhoto.location} &middot;{" "}
                 </>
               ) : null}

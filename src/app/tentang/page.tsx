@@ -37,7 +37,7 @@ export default function TentangPage() {
           <div className="space-y-16">
             {sections.map((section) => (
               <FadeIn key={section.heading}>
-                <h2 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
+                <h2 className="font-heading text-2xl font-medium text-navy sm:text-3xl">
                   {section.heading}
                 </h2>
                 {section.heading === "Filosofi Logo" ? (
@@ -69,11 +69,11 @@ export default function TentangPage() {
       <section className="border-t border-navy/10 bg-navy py-20 sm:py-24">
         <Container>
           <FadeIn>
-            <p className="mb-3 text-center text-xs font-semibold tracking-[0.2em] text-gold-soft uppercase">
-              Nilai KABISAT
+            <p className="mb-3 text-center text-sm font-medium text-gold-soft">
+              Prinsip
             </p>
-            <h2 className="font-heading text-center text-3xl font-bold text-cream sm:text-4xl">
-              Yang Kami Pegang Teguh
+            <h2 className="font-heading text-center text-3xl font-medium text-cream sm:text-4xl">
+              Nilai KABISAT
             </h2>
           </FadeIn>
 
@@ -81,7 +81,7 @@ export default function TentangPage() {
             {site.values.map((value, index) => (
               <FadeIn key={value.id} delay={index * 0.1}>
                 <div className="h-full rounded-card border border-cream/10 bg-cream/[0.04] p-8 text-center">
-                  <p className="font-heading text-xl font-bold tracking-wide text-gold-soft">
+                  <p className="font-heading text-xl font-medium text-gold-soft">
                     {value.title}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-cream/70">

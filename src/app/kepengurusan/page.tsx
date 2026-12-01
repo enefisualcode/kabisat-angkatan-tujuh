@@ -87,7 +87,7 @@ export default function KepengurusanPage() {
               return (
                 <div key={division}>
                   <FadeIn>
-                    <h2 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
+                    <h2 className="font-heading text-2xl font-medium text-navy sm:text-3xl">
                       {division}
                     </h2>
                   </FadeIn>

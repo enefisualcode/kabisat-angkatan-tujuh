@@ -9,9 +9,9 @@ export function cn(...inputs: ClassValue[]) {
 export const STATUS_LABELS: Record<ProgramStatus, string> = {
   idea: "Gagasan",
   planned: "Direncanakan",
-  preparation: "Dalam Persiapan",
-  upcoming: "Segera Dilaksanakan",
-  recurring: "Program Rutin",
+  preparation: "Dalam persiapan",
+  upcoming: "Segera dilaksanakan",
+  recurring: "Program rutin",
   completed: "Selesai",
   postponed: "Ditunda",
 };
@@ -41,8 +41,8 @@ export function statusLabel(status: ProgramStatus) {
 }
 
 export const STAGE_LABELS: Record<ProgramStage, string> = {
-  "coming-soon": "Coming Soon",
-  "on-going": "On Progress",
+  "coming-soon": "Coming soon",
+  "on-going": "On progress",
   done: "Done",
 };
 

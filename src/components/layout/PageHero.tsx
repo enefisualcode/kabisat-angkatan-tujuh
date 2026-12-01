@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Container from "@/components/ui/Container";
-import { site } from "@/data/site";
 
 export default function PageHero({
   eyebrow,
@@ -14,24 +12,15 @@ export default function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-44 pb-20 sm:pt-52 sm:pb-24">
-      <Image
-        src={site.logos.symbol}
-        alt=""
-        aria-hidden
-        width={700}
-        height={700}
-        className="pointer-events-none absolute -top-24 -right-24 h-[26rem] w-[26rem] object-contain opacity-[0.06] sm:h-[34rem] sm:w-[34rem]"
-      />
-      <Container className="relative max-w-3xl">
-        <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-gold-soft uppercase">
-          {eyebrow}
-        </p>
-        <h1 className="font-heading text-4xl leading-[1.05] font-extrabold text-cream sm:text-6xl">
+    <section className="bg-navy pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <Container className="max-w-3xl">
+        <p className="mb-4 text-sm font-medium text-gold-soft">{eyebrow}</p>
+        <h1 className="font-heading text-4xl leading-[1.1] font-medium text-cream sm:text-5xl">
           {title}
         </h1>
+        <span aria-hidden="true" className="mt-5 block h-0.5 w-10 bg-gold" />
         {description ? (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/85 sm:text-lg">
             {description}
           </p>
         ) : null}

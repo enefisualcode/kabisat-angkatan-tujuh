@@ -12,5 +12,5 @@ export default function AdminLoginForm({ action }: { action: (formData: FormData
 
 function LoginButton() {
   const { pending } = useFormStatus();
-  return <button type="submit" disabled={pending} aria-busy={pending} className="inline-flex min-h-11 min-w-28 items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-cream transition-[background-color,opacity,transform] duration-150 active:scale-[0.98] active:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-70">{pending ? <><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />Memeriksa...</> : "Masuk"}</button>;
+  return <button type="submit" disabled={pending} aria-busy={pending} className="inline-flex min-h-11 min-w-28 items-center justify-center gap-2 rounded-control bg-navy px-6 py-3 text-cream transition-[background-color,opacity,transform] duration-150 active:scale-[0.98] active:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-70">{pending ? <><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />Memeriksa...</> : "Masuk"}</button>;
 }

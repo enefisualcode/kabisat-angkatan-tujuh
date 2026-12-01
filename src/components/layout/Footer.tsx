@@ -33,7 +33,7 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-cream/75 transition-colors hover:text-gold"
+                className="text-sm text-cream/70 transition-colors hover:text-gold"
               >
                 {link.label}
               </Link>
@@ -48,29 +48,29 @@ export default function Footer() {
           <div className="flex items-center gap-1 [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:justify-center">
             <a
               href={`mailto:${site.email}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-gold"
+              className="flex items-center gap-2 transition-colors hover:text-gold"
               aria-label="Email KABISAT"
             >
-              <Mail size={15} />
+              <Mail size={16} />
               <span className="hidden sm:inline">{site.email}</span>
             </a>
             <a
               href={site.instagram}
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-1.5 transition-colors hover:text-gold"
+              className="flex items-center gap-2 transition-colors hover:text-gold"
               aria-label="Instagram KABISAT"
             >
-              <InstagramIcon size={15} />
+              <InstagramIcon size={16} />
             </a>
             <a
               href={site.youtube}
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-1.5 transition-colors hover:text-gold"
+              className="flex items-center gap-2 transition-colors hover:text-gold"
               aria-label="YouTube KABISAT"
             >
-              <YoutubeIcon size={15} />
+              <YoutubeIcon size={16} />
             </a>
           </div>
         </div>

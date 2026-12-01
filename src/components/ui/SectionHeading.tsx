@@ -26,7 +26,7 @@ export default function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "mb-3 text-xs font-semibold tracking-[0.2em] uppercase",
+            "mb-3 text-sm font-medium",
             tone === "navy" ? "text-gold-dark" : "text-gold-soft"
           )}
         >
@@ -35,17 +35,24 @@ export default function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "font-heading text-3xl leading-[1.1] font-bold text-balance sm:text-4xl",
+          "font-heading text-3xl leading-[1.15] font-medium text-balance sm:text-4xl",
           tone === "navy" ? "text-navy" : "text-cream"
         )}
       >
         {title}
       </h2>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-4 block h-0.5 w-10 bg-gold",
+          align === "center" && "mx-auto"
+        )}
+      />
       {description ? (
         <p
           className={cn(
             "mt-4 text-base leading-relaxed sm:text-lg",
-            tone === "navy" ? "text-navy/70" : "text-cream/75"
+            tone === "navy" ? "text-navy/80" : "text-cream/85"
           )}
         >
           {description}
